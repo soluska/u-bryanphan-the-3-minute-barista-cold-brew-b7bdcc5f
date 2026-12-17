@@ -17,6 +17,8 @@ TEXT = (
 
 
 def main() -> None:
+    # Guard the 180-character cap the bounty enforces on the recipe.
+    assert 1 <= len(TEXT) <= 180, f"recipe is {len(TEXT)} characters"
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(TEXT, encoding="utf-8")
